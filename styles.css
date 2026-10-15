@@ -1,0 +1,503 @@
+/*index.html*/
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+header {
+    width: 100%;
+    height: 8%;
+    background: rgb(43, 43, 253);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+nav {
+    width: 100%;
+    height: 7%;
+    background-color: rgb(0, 0, 92);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+.a1 {
+    font-style: italic;
+    font-family: 'Space Grotesk', sans-serif;
+    margin: auto 20px;
+    display: inline-block;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding: 15px 15px;
+}
+
+.a1:hover {
+    background-color: blue;
+    border-radius: 5px;
+
+    font-weight: bold;
+}
+
+main {
+    width: 100%;
+    height: 75%;
+}
+
+footer {
+    font-style: italic;
+    width: 100%;
+    height: 10%;
+    background: rgb(43, 43, 253);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    color: white;
+    position: relative;
+}
+
+footer ul {
+    list-style-type: none;
+    margin: auto 0;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    position: absolute;
+}
+
+#bg {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    background: black;
+}
+
+#in {
+    background: transparent;
+    position: absolute;
+    right: 20px;
+    top: 11.5%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+#signIn,
+#signUp {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0, 0, 92);
+    color: white;
+    border-radius: 30px;
+    width: 130px;
+    height: 32px;
+    border: 2px solid rgb(43, 43, 253);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+#signIn:hover,
+#signUp:hover {
+    background: rgb(43, 43, 253);
+    border-color: rgb(43, 43, 253);
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.6),2px  3px 0 rgba(255, 47, 227, 0.6);
+}
+
+#bg video {
+    width: 100%;
+    z-index: 0;
+    position: absolute;
+    height: max-content;
+}
+.img{
+    position: absolute;
+    left: 1%;
+    width: 50px;
+    height: 50px;
+    z-index: 10;
+}
+.img img{
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+    transition: transform 1.2s , box-shadow 0.4s  ; 
+}
+
+.img img:hover {
+    transform: rotate(360deg);
+    box-shadow: 0 0 20px #00d2ff;
+}
+.img::after{
+    content: "Explore the Globe";
+    position: absolute;
+    left: 65px;
+    top: 50%;
+    transform: translateY(-50%) translateX(-10px);
+    color: white;
+    font-family: 'Space Grotesk';
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.8);
+    opacity: 0;
+    transition: opacity 0.4s , transform 0.4s;
+    
+}
+.img:hover::after{
+    opacity: 1;
+
+    transform: translateY(-50%) translateX(0);
+}
+h1 {
+    text-align: center;
+    text-transform: capitalize;
+    font-style: italic;
+    background: linear-gradient(90deg,rgb(0, 210, 255) 0%,rgba(0, 210, 255, 0.9)50%,white 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: white;
+    font-family: "Georgia";
+    transition: all 0.4s  ;
+}
+h1:hover{
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px rgba(0, 210, 255, 0.7),0 0 30px rgba(0, 210, 255, 0.3);
+}
+h1:first-letter {
+    color: #00d2ff;
+    font-size: 1.3em;
+    text-shadow:0 0 8px rgba(0, 210, 255, 0.8),0 0 20px rgba(0, 210, 255, 0.4);
+}
+#fp {
+    position: absolute;
+    color: white;
+    top: 10%;
+    left: 5%;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid white;
+    animation: keywrite 6s 1s steps(35) forwards, banim2 0.5s infinite;
+    letter-spacing: 5px;
+    word-spacing: 10px;
+    text-transform: uppercase;
+}
+
+#sp {
+    position: absolute;
+    color: white;
+    top: 80%;
+    left: 75%;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid white;
+    animation: keywrite2 6s 1s steps(35) forwards, banim2 0.5s infinite;
+    letter-spacing: 5px;
+    word-spacing: 8px;
+    text-transform: uppercase;
+}
+
+@keyframes keywrite {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 35ch;
+    }
+}
+
+@keyframes keywrite2 {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 35ch;
+    }
+}
+
+@keyframes banim2 {
+    50% {
+        border-color: transparent;
+    }
+}
+
+#m {
+    border-radius: 0;
+}
+
+/*map.html*/
+.div {
+    float: left;
+    display: inline;
+    width: 77%;
+    height: 100%;
+    overflow: hidden;
+    text-align: center;
+    background: black;
+    z-index: 3;
+    border-right: 4px green outset;
+
+}
+
+#aff {
+    height: 40%;
+    color: white;
+    border-right: 4px blue outset;
+    word-spacing: 15px;
+    line-height: 50px;
+}
+
+section {
+    float: left;
+    width: 22%;
+    height: 100%;
+    background: rgb(0, 0, 92);
+}
+
+#aff span {
+    color: rgba(0, 210, 255, 0.6);
+    text-shadow: 1px 1px 1px white;
+}
+
+#mtable {
+    color: white;
+    position: absolute;
+    top: 40%;
+    width: 22%;
+    border-right: 4px blue outset;
+    height: 60%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#mtable thead {
+    color: aqua;
+    text-shadow: 2px 2px 2px white;
+}
+
+#mtable td,
+#mtable th {
+    border: 1px white solid;
+    text-align: center;
+}
+
+/*game.html*/
+#game {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle,rgb(0, 210, 255) 0%,rgba(0, 210, 255, 0.9)50%,white 100%) ;
+}
+
+#game #gtable {
+
+    width: 100%;
+    height: 30%;
+    float: left;
+}
+
+#game #gtable td {
+    border: 2px solid black;
+    border-radius: 15px;
+    margin: 5px;
+    background: aqua;
+    height: 50px;
+    color: white;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+#game #gtable td:hover {
+    transform: scale(1.01);
+}
+
+#game #spanimg {
+    display: block;
+    width: 100%;
+    height: 70%;
+    float: left;
+    overflow: hidden;
+    text-align: center;
+}
+
+#game span img {
+    width: 40%;
+    height: 100%;
+}
+
+#divres {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: transparent;
+    border-radius: 50px;
+    margin: auto;
+    text-align: center;
+
+
+}
+
+#res {
+    margin-top: 25%;
+    display: none;
+    width: 100%;
+    height: 30%;
+    color: white;
+    font-size: 35px;
+    font-style: italic;
+    animation: affiche 3s linear forwards;
+
+}
+
+@keyframes affiche {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(3);
+    }
+}
+
+/*singnup.html*/
+#formUp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30%;
+    height: 90%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    background: rgb(0, 0, 92);
+    border: 2px solid rgba(0, 210, 255, 0.6);
+    border-radius: 25px;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.6),2px  3px 0 rgba(255, 47, 227, 0.6);
+}
+
+#formUp input {
+    width: 100%;
+    height: 4%;
+    border-radius: 20px;
+    padding: 5px;
+
+
+}
+
+#formUp input[type="radio"] {
+    width: 100px;
+    height: 3%;
+    accent-color: cyan;
+}
+
+#formUp input[type="radio"]:checked {
+
+    border: 10px solid cyan;
+
+}
+
+#formUp input[type="radio"]:checked::after {
+    content: "☑️";
+    float: right;
+    color: rgb(0, 0, 92);
+}
+
+label {
+    color: white;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+
+.bt input {
+    margin: 5px;
+    height: 35px;
+    background: rgba(0, 210, 255, 0.6);
+    color: white;
+    width: 100%;
+}
+
+.bt input:hover {
+    background: rgb(0, 0, 92);
+}
+
+select {
+    width: 100%;
+    border-radius: 20px;
+    height: 35px;
+    margin: 5px;
+    text-align: center;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+}
+
+/*Sign In*/
+#signInBody {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#formIn {
+    width: 30%;
+    height: 40%;
+    padding: 20px;
+    background: rgb(0, 0, 92);
+    border: 2px solid rgba(0, 210, 255, 0.6);
+    border-radius: 25px;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.6),2px  3px 0 rgba(255, 47, 227, 0.6);
+}
+
+#formIn input {
+    width: 100%;
+    height: 8%;
+    border-radius: 20px;
+    padding: 5px;
+    margin: 5px;
+}
+h2::first-letter{
+    color:  rgba(0, 210, 255, 0.6);
+    text-transform: uppercase;
+    font-size: 2em;
+    font-style: italic;
+     text-shadow:0 0 5px #00d2ff,0 0 15px #00d2ff,0 0 30px #00d2ff,4px 3px 0 #ff00ff;
+    filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.6));
+}

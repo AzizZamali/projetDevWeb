@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGNIN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <script src="controle.js"></script>
+        <form action="" id="formUp">
+            <h2>𝓼ign Up</h2>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" placeholder="Name" required><br>
+            <label for="fullname">FUll name</label><br>
+            <input type="text" name="" id="fullname" placeholder="Full name" required><br>
+            <label for="mail">Mail</label><br>
+            <input type="email" id="mail" placeholder="mail"><br>
+            <label for="number">Number</label><br>
+            <input type="text" id="number" pattern="[0..9]{8}" placeholder="xx-xxx-xxx" required><br>
+            <label for="">sex:</label><br>
+            <input type="radio" name="r" id="m" checked><label for="sex" >men</label>
+            <input type="radio" name="r" id="w"><label for="sex">women</label><br>
+            <label for="coun">Country</label><br>
+            <select name="s1" id="coun">
+                <option value="0">-----chocse-----</option>
+                <option value="tunisia">tunisia</option>
+                <option value="russia">russia</option>
+                <option value="france">france</option>
+                <option value="algeria">algeria</option>
+                <option value="germany">germany</option>
+                <option value="italy">italy</option>
+                <option value="spain">spain</option>
+                <option value="canada">canada</option>
+                <option value="egypt">egypt</option>
+                <option value="brazil">brazil</option>
+            </select>
+            <label for="pass1">Password:</label><br>
+            <input type="password" id="pass1" placeholder="*********" pattern="(?=.*[0-9])(?=.*[A-Za-z])(?=.*[^a-zA-Z0-9\s]+){8,}" required><br>
+            <label for="pass2" >verifie Password:</label><br>
+            <input type="password" id="pass2" oninput="verfiPass()" placeholder="*********" required><br>
+            <div class="bt">
+                <input  type="submit" value="Valider">
+                <input  type="reset">
+            </div>
+        </form>
+
+</body>
+</html>
