@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <script src="controle.js"></script>
+
+    <div class="gallery">
+
+        <h2>Wonders of the word<span>7 wonders</span></h2>
+        <div class="affimg" id="affimg">
+            <div id="infoo">
+                <span class="na">NAME:</span> Giza Pyramid <br>
+                <span class="na">COUNTRY: </span>Egypt <br>
+                <span class="na">DATE: </span>c. 2560 BC <br>
+                <span class="na">DESCRIPTION:</span> Royal tomb
+            </div>
+            <span id="nb">1/7</span>
+            <span id="av" onclick="changeImage(-1)"><</span>
+                    <span id="ap" onclick="changeImage(1)">></span>
+                    <div id="det">
+                        <span id="woncname"> Egypt</span>
+                        <span id="wonname">Giza Pyramid </span>
+                        <span id="woninfo" onclick="affichdet()">ℹ️Details</span>
+
+                    </div>
+        </div>
+        <div class="imgs">
+            <img src="image/gallery/giza.svg" id="m0" onclick="wondrespass(this.id)">
+            <img src="image/gallery/christ-redeemer.svg" id="m1" onclick="wondrespass(this.id)">
+            <img src="image/gallery/colosseum.svg" id="m2" onclick="wondrespass(this.id)">
+            <img src="image/gallery/machu-picchu.svg" id="m3" onclick="wondrespass(this.id)">
+            <img src="image/gallery/petra.svg" id="m4" onclick="wondrespass(this.id)">
+            <img src="image/gallery/taj-mahal.svg" id="m5" onclick="wondrespass(this.id)">
+            <img src="image/gallery/great-wall.svg" id="m6" onclick="wondrespass(this.id)">
+        </div>
+    </div>
+</body>
+
+</html>
