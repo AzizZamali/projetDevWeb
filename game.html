@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GAME</title>
+    
     <link rel="stylesheet" href="styles.css">
+    
 </head>
-<body onload="start()">
-    <script src="controle.js"></script>
+<body onload="start()" id="bgame">
+    <script src="controle.js" defer></script>
     <div id="game">
         <span id="spanimg"><img src="" alt="photo" id="im"></span>
         
         <table id="gtable">
             <tr>
-                <td id="op1" onclick="sendChioce(this.id)" onmouseenter="changeColor('rgb(0, 0, 92)',this.id)" onmouseleave="changeColor('aqua',this.id)"></td>
-                <td id="op2" onclick="sendChioce(this.id)" onmouseenter="changeColor('rgb(0, 0, 92)',this.id)" onmouseleave="changeColor('aqua',this.id)"></td>
+                <td id="op1"></td>
+                <td id="op2" ></td>
             </tr>
             <tr>
-                <td id="op3" onclick="sendChioce(this.id)" onmouseenter="changeColor('rgb(0, 0, 92)',this.id)" onmouseleave="changeColor('aqua',this.id)"></td>
-                <td id="op4" onclick="sendChioce(this.id)" onmouseenter="changeColor('rgb(0, 0, 92)',this.id)" onmouseleave="changeColor('aqua',this.id)"></td>
+                <td id="op3" ></td>
+                <td id="op4" ></td>
             </tr>
         </table>
     </div>

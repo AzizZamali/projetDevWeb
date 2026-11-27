@@ -1,3 +1,74 @@
+
+let a1 = document.getElementsByClassName("a1");
+for (let i = 0; i < a1.length; i++) {
+    a1[i].addEventListener("click", webblurof);
+}
+
+window.addEventListener("load", function () {
+    if (document.getElementById("b1")) {
+        dateTime();
+    }
+    if (document.getElementById("b2")) {
+        ms();
+    }
+});
+if (document.getElementById("pass2")) {
+    document.getElementById("pass2").addEventListener("keyup", verfiPass);
+}
+if (document.getElementById("signUp") && document.getElementById("signIn")) {
+    document.getElementById("signUp").addEventListener("click", webblur);
+    document.getElementById("signIn").addEventListener("click", webblur);
+}
+if (document.getElementById("bmap")) {
+    for (let i = 1; i < 7; i++) {
+        const c = document.getElementById("c" + i);
+        if (c) {
+            c.addEventListener("mouseout", aff2);
+            c.addEventListener("mouseenter", function () {
+                affData("c" + i);
+            });
+        }
+    }
+}
+if (document.getElementById("bgame")) {
+    for (let i = 1; i < 5; i++) {
+        const c = document.getElementById("op" + i);
+        if (c) {
+            c.addEventListener("click", function () {
+                sendChioce("op" + i);
+            });
+            c.addEventListener("mouseenter", function () {
+                changeColor("rgb(0, 0, 92)", "op" + i);
+            });
+            c.addEventListener("mouseout", function () {
+                changeColor("aqua", "op" + i);
+            });
+        }
+    }
+}
+if (document.getElementById("bgal")) {
+
+    if (document.getElementById("woninfo")) {
+        document.getElementById("woninfo").addEventListener("click", affichdet);
+    }
+    if (document.getElementById("av")) {
+        document.getElementById("av").addEventListener("click", function () {
+            changeImage(-1);
+        });
+    }
+    if (document.getElementById("ap")) {
+        document.getElementById("ap").addEventListener("click", () => changeImage(1));
+    }
+    for (let i = 0; i < 7; i++) {
+        const c = document.getElementById("m" + i);
+        if (c) {
+            c.addEventListener("click", function () {
+                wondrespass("m" + i);
+            });
+
+        }
+    }
+}
 function dateTime(params) {
 
     let timeupdate = () => {
@@ -38,32 +109,57 @@ function affData(id) {
 function aff2() {
     document.getElementById("aff").innerHTML = "";
 }
-
 const countries = [
-    "tunisia", "russia", "france", "algeria", "germany", "italy", "spain", "canada", "egypt", "brazil"
-];
-const chiox = [
-    "tunisia", "brazil", "france", "spain",
-    "brazil", "france", "spain", "russia",
-    "tunisia", "france", "brazil", "spain",
-    "italy", "spain", "algeria", "canada",
-    "italy", "spain", "germany", "canada",
-    "italy", "russia", "brazil", "france",
-    "spain", "canada", "egypt", "russia",
-    "canada", "spain", "brazil", "egypt",
-    "canada", "italy", "egypt", "spain",
-    "brazil", "tunisia", "egypt", "france",
-];
-const imgs = ["image/flag-png-medium.png",
-    "image/flag-png-large.png",
-    "image/flag-png-medium (1).png",
-    "image/flag-png-medium (2).png",
-    "image/flag-png-medium (3).png",
-    "image/flag-png-medium (4).png",
-    "image/flag-png-medium (5).png",
-    "image/flag-png-medium (6).png",
-    "image/flag-png-medium (7).png",
-    "image/flag-png-medium (8).png"
+    {
+        country: "tunisia",
+        choix: ["tunisia", "brazil", "france", "spain"],
+        img: "image/flag-png-medium.png"
+    },
+    {
+        country: "russia",
+        choix: ["brazil", "france", "spain", "russia"],
+        img: "image/flag-png-large.png"
+    },
+    {
+        country: "france",
+        choix: ["tunisia", "france", "brazil", "spain"],
+        img: "image/flag-png-medium (1).png"
+    },
+    {
+        country: "algeria",
+        choix: ["italy", "spain", "algeria", "canada"],
+        img: "image/flag-png-medium (2).png"
+    },
+    {
+        country: "germany",
+        choix: ["italy", "spain", "germany", "canada"],
+        img: "image/flag-png-medium (3).png"
+    },
+    {
+        country: "italy",
+        choix: ["italy", "russia", "brazil", "france"],
+        img: "image/flag-png-medium (4).png"
+    },
+    {
+        country: "spain",
+        choix: ["spain", "canada", "egypt", "russia"],
+        img: "image/flag-png-medium (5).png"
+    },
+    {
+        country: "canada",
+        choix: ["canada", "spain", "brazil", "egypt"],
+        img: "image/flag-png-medium (6).png"
+    },
+    {
+        country: "egypt",
+        choix: ["canada", "italy", "egypt", "spain"],
+        img: "image/flag-png-medium (7).png"
+    },
+    {
+        country: "brazil",
+        choix: ["brazil", "tunisia", "egypt", "france"],
+        img: "image/flag-png-medium (8).png"
+    }
 ];
 function start() {
     round = 0;
@@ -75,37 +171,36 @@ function game() {
         document.getElementById("game").style.display = "none";
         document.getElementById("res").style.display = "block";
         document.getElementById("divres").style.display = "block";
-        document.getElementById("res").value = "Game over! your score is " + score + " out of 10";
+
+        document.getElementById("res").value =
+            "Game over! your score is " + score + " out of 10";
+
+        return;
     }
-
-
 
     for (let j = 0; j < 4; j++) {
-        document.getElementById("op" + String(j + 1)).innerHTML = chiox[j + round * 4];
+        document.getElementById("op" + (j + 1)).innerHTML =
+            countries[round].choix[j];
     }
-    document.getElementById("im").src = imgs[round];
 
-
+    document.getElementById("im").src = countries[round].img;
 }
 function sendChioce(id) {
     if (round >= 10) {
         return;
     }
-
     const c1 = document.getElementById(id).innerHTML.toLowerCase();
-    const c2 = countries[round].toLowerCase();
-
+    const c2 = countries[round].country.toLowerCase();
     if (c1 == c2) {
         score++;
         document.getElementById(id).style.backgroundColor = "green";
-
     } else {
         document.getElementById(id).style.backgroundColor = "red";
     }
     round++;
     setTimeout(() => {
         game();
-        document.getElementById(id).style.background = "aqua";
+        document.getElementById(id).style.backgroundColor = "aqua";
     }, 150);
 }
 function webblur() {
@@ -123,7 +218,7 @@ function webblurof() {
         document.getElementById("b1").style.filter = "blur(0px)";
         document.getElementById("b1").style.transform = "scale(1)";
     }, 300);
-    
+
 }
 function verfiPass() {
     const pass1 = document.getElementById("pass1");
@@ -180,7 +275,7 @@ function affichdet() {
     setTimeout(() => {
         document.getElementById("infoo").style.display = "none";
         document.getElementById("affimg").style.background = "none";
-        wondrespass("m"+y);
+        wondrespass("m" + y);
     }, 1000);
 }
 function changeImage(x) {
@@ -192,4 +287,6 @@ const update = () => {
     let y = parseInt(document.getElementById("nb").innerHTML[0]) - 1;
     wondrespass("m" + (y + 1 + imgs2.length) % imgs2.length)
 }
-setInterval(update, 5000);
+if (document.getElementById("bgal")) {
+    setInterval(update, 5000);
+}

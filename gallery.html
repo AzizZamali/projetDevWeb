@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
-    <script src="controle.js"></script>
+<body id="bgal">
+    <script src="controle.js" defer></script>
 
     <div class="gallery">
 
@@ -22,23 +22,23 @@
                 <span class="na">DESCRIPTION:</span> Royal tomb
             </div>
             <span id="nb">1/7</span>
-            <span id="av" onclick="changeImage(-1)"><</span>
-                    <span id="ap" onclick="changeImage(1)">></span>
+            <span id="av" ><</span>
+                    <span id="ap">></span>
                     <div id="det">
                         <span id="woncname"> Egypt</span>
                         <span id="wonname">Giza Pyramid </span>
-                        <span id="woninfo" onclick="affichdet()">ℹ️Details</span>
+                        <span id="woninfo" >ℹ️Details</span>
 
                     </div>
         </div>
         <div class="imgs">
-            <img src="image/gallery/giza.svg" id="m0" onclick="wondrespass(this.id)">
-            <img src="image/gallery/christ-redeemer.svg" id="m1" onclick="wondrespass(this.id)">
-            <img src="image/gallery/colosseum.svg" id="m2" onclick="wondrespass(this.id)">
-            <img src="image/gallery/machu-picchu.svg" id="m3" onclick="wondrespass(this.id)">
-            <img src="image/gallery/petra.svg" id="m4" onclick="wondrespass(this.id)">
-            <img src="image/gallery/taj-mahal.svg" id="m5" onclick="wondrespass(this.id)">
-            <img src="image/gallery/great-wall.svg" id="m6" onclick="wondrespass(this.id)">
+            <img src="image/gallery/giza.svg" id="m0" >
+            <img src="image/gallery/christ-redeemer.svg" id="m1" >
+            <img src="image/gallery/colosseum.svg" id="m2" >
+            <img src="image/gallery/machu-picchu.svg" id="m3" >
+            <img src="image/gallery/petra.svg" id="m4" >
+            <img src="image/gallery/taj-mahal.svg" id="m5" >
+            <img src="image/gallery/great-wall.svg" id="m6" >
         </div>
     </div>
 </body>
